@@ -21,6 +21,7 @@ closed() {
   fi
 }
 build() {
+  pnpm -C mobile install --frozen-lockfile
   pnpm run build:mac --arm64 --dir --publish never
   verify "$built"
 }
