@@ -197,7 +197,7 @@ const extraMetadata = buildElectronBuilderExtraMetadata({
 })
 // Separate dev-channel repos: 24 hourly tags/day would evict stable/RC from the ten-entry release feed; isolate adhoc from hourly subscribers too.
 const devChannelRepo = isHourlyChannel ? 'orca-hourly' : isAdhocChannel ? 'orca-adhoc' : null
-const appId = 'com.stablyai.orca'
+const appId = 'com.victorcorreia.orcapersonal'
 const featureWallResources = {
   from: 'resources/onboarding/feature-wall',
   to: 'onboarding/feature-wall'
@@ -361,8 +361,8 @@ const ORCA_MAC_TEAM_ID = '6CX3WHS9HZ'
 /** @type {import('electron-builder').Configuration} */
 module.exports = {
   appId,
-  productName: 'Orca',
-  protocols: [{ name: 'Orca', schemes: ['orca'] }],
+  productName: 'Orca Personal',
+  protocols: [],
   releaseInfo: createUpdateManifestReleaseInfo(),
   toolsets: { appimage: '1.0.3' },
   // Temporary while on SignPath quota: omit the INTEGRITY/ELECTRONASAR resource from Orca.exe
@@ -1029,7 +1029,7 @@ module.exports = {
     // Set for ONNX Runtime (#22690, #39135), now gone; transcribe-cpp needs 11.0, Electron 12.0. Kept until
     // Kelvin decides. The update-manifest gate reads this from Info.plist.
     minimumSystemVersion: '13.4',
-    icon: 'resources/build/icon.icns',
+    icon: 'personal/branding/personal.icns',
     entitlements: 'resources/build/entitlements.mac.plist',
     entitlementsInherit: 'resources/build/entitlements.mac.plist',
     ...(isMacRelease
@@ -1142,7 +1142,7 @@ module.exports = {
     // Keep the desktop filename aligned with Electron's Wayland app_id and X11 WM_CLASS (#29171).
     syncDesktopName: true,
     // Use icns to generate hicolor sizes; some Linux docks ignore a lone 1024px PNG.
-    icon: 'resources/build/icon.icns',
+    icon: 'personal/branding/personal.icns',
     desktop: {
       entry: {
         // Why: without GenericName/Keywords, searches like "coding" or "agent" miss Orca,
@@ -1242,7 +1242,7 @@ module.exports = {
   npmRebuild: true,
   publish: {
     provider: 'github',
-    owner: 'stablyai',
+    owner: 'victorcorre-IA',
     repo: devChannelRepo ?? 'orca',
     // Keep main-repo releases draft until release-cut verifies all assets; early --publish always would expose missing Windows installers.
     releaseType: devChannelRepo ? 'prerelease' : 'draft',

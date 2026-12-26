@@ -36,7 +36,7 @@ export abstract class UpdaterRemoteStatus extends UpdaterNudge {
   }
 
   protected getRemoteServerUpdateSupport(): RemoteServerUpdateSupport {
-    if (!app.isPackaged) {
+    if (!(app.isPackaged && process.platform !== 'darwin')) {
       return {
         installMode: this.updateInstallMode,
         automatic: false,

@@ -13,6 +13,12 @@
     "#shared/*": "./src/shared/*.ts"
   },
   "scripts": {
+    "personal:dev": "ORCA_DEV_USER_DATA_PATH=\"$HOME/Library/Application Support/Orca Personal Dev\" pnpm dev",
+    "personal:check": "bash personal/scripts/manage.sh check",
+    "personal:build": "bash personal/scripts/manage.sh build",
+    "personal:install": "bash personal/scripts/manage.sh install",
+    "personal:update": "bash personal/scripts/manage.sh update",
+    "personal:rollback": "bash personal/scripts/manage.sh rollback",
     "check:dependencies": "pnpm run build:packages && node config/scripts/dependency-security/audit-tools/check-dependency-security.mjs",
     "install:release": "pnpm install --frozen-lockfile --cpu=current,x64,arm64",
     "audit:perf": "oxlint --config config/oxlint-performance-audit.json --format json src",

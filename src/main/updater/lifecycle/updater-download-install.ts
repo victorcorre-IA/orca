@@ -181,6 +181,7 @@ export abstract class UpdaterDownloadInstall extends UpdaterInstallAdmission {
   private canDownloadAutomatically(version: string): boolean {
     return (
       app.isPackaged &&
+      process.platform !== 'darwin' &&
       this.isAutomaticDownloadAndInstallEnabled() &&
       this.implicitInstallOnQuit &&
       this.automaticDownloadOfferVersion === version &&

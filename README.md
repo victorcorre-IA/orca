@@ -1,3 +1,5 @@
+> **Orca Personal para macOS** · [Instalação e atualização deste fork](personal/docs/README.md). Os links de download abaixo pertencem ao projeto original.
+
 <h1 align="center">
   <a href="https://orca.dev"><img src="resources/build/icon.png" alt="Orca" width="64" valign="middle" /></a> Orca
 </h1>
