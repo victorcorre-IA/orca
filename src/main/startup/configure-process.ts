@@ -226,13 +226,18 @@ export function configureDevUserDataPath(isDev: boolean): void {
 
   if (!isDev) {
     const personalPath = join(app.getPath('appData'), 'Orca Personal')
-    mkdirSync(personalPath, { recursive: true })
     app.setPath('userData', personalPath)
     app.setPath('sessionData', personalPath)
     return
   }
-  const devPath = process.env.ORCA_DEV_USER_DATA_PATH || join(app.getPath('appData'), 'orca-dev')
-  app.setPath('userData', devPath)
+  const overrideUserDataPath = process.env.ORCA_DEV_USER_DATA_PATH
+  if (overrideUserDataPath) {
+    // Why: run-electron-vite-dev.mjs resolves a per-worktree (or shared orca-dev) profile here; repros also pass isolated ones.
+    app.setPath('userData', overrideUserDataPath)
+    return
+  }
+  // Why: launches that bypass the dev runner still need a dev-only path, or they overwrite the packaged app's runtime pointer under userData and break the orca CLI.
+  app.setPath('userData', join(app.getPath('appData'), 'orca-dev'))
 }
 
 function areSameE2EHomePath(left: string, right: string): boolean {
